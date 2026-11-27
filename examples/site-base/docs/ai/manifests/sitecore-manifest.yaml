@@ -4084,6 +4084,67 @@ demoContent:
 
 # Information architecture / page creation batches
 ia:
+  - name: "mcw-education-pages"
+    kind: "ia"
+    category: "Pages"
+    status: "complete"
+    createdAt: "2026-11-25T15:10:00Z"
+    updatedAt: "2026-11-27T11:50:00Z"
+    siteCollection: "lcmc"
+    siteNames: ["mcw"]
+    contentRoot: "/sitecore/content/lcmc/mcw/Home/Education"
+    templateId: "{D77937AC-BAE4-4EB0-8D7E-69EC09D5BBFC}"
+    templateName: "Services Page"
+    source: "https://www.mcw.edu/education"
+    pageCount: 99
+    notes: >
+      Education hub updated and 98 child Services Pages created from the supplied
+      L3/L4/L5 tree. Content is drawn from live mcw.edu education, admissions,
+      graduate medical education, administrative fellowship, academic pathways,
+      and APP fellowship pages. Item names replace & and apostrophes
+      (Student Health and Wellness, Masters Programs, Programs and Dual Degrees);
+      pageTitle keeps the original label. Images are external MCW media URLs.
+      Items are in Draft workflow.
+      2026-11-27: Every Education Services Page uses Page Design
+      {EE227421-42DF-4039-B6F7-D03AC8EB8231} and final layout headless-main
+      HeroST (Default variant) then ArticleContent with no datasource, matching
+      Program Page branch {D66450ED-2049-40F0-8FC0-5209C5C7C15B}. ArticleContent
+      was added to Available Renderings / Page Content. L5 pages that landed
+      with ArticleContent first were reordered. Cardiology and Surgery were
+      missing ArticleContent and had it added after HeroST.       Hero datasources
+      are local under each page Data folder and use that page's title and image.
+      Data folders were not given renderings.
+      2026-11-27: Biochemistry PhD Program {960A03FF-ACE1-4C77-99AB-66EBE7B2BDD8}
+      page content filled from the live MCW biochemistry PhD page. Local hero
+      {BD003194-8A85-4207-9DC3-173F1324050B} replaced the inherited ENT datasource
+      on this page only.
+    root:
+      name: "Education"
+      itemId: "{52D61C95-294B-4DE9-9077-673612A34F8E}"
+      path: "/sitecore/content/lcmc/mcw/Home/Education"
+    sections:
+      - name: "Admissions"
+        itemId: "{09438306-178E-4CA0-9BB0-F1F935ECE104}"
+      - name: "Schools and Programs"
+        itemId: "{9469301A-86F3-4BC7-B52D-F5F40BDAC8A5}"
+      - name: "Academic and Student Services"
+        itemId: "{EC37CFF1-0FC6-4169-8D03-C971E0B5F484}"
+      - name: "Residency and Fellowship"
+        itemId: "{D79CDD74-BC39-4B16-BF6F-B2D34A0B378D}"
+      - name: "Administrative Fellowship"
+        itemId: "{23596FEA-B99D-41D5-9DD9-4E850A10F162}"
+      - name: "APP Fellowships"
+        itemId: "{BB7495DD-BC7F-4A74-96A5-79EC24C67AAE}"
+    verification:
+      checkedAt: "2026-11-25T16:40:00Z"
+      passed:
+        - "Education item existed and children were created under it"
+        - "Services Page template used"
+        - "MD Program Admissions read-back included pageTitle, pageShortTitle, pageHeaderTitle, pageSubtitle, pageSummary, Detail, and image"
+      failed: []
+      pendingManual:
+        - "Publish the Education branch so delivery shows the new pages"
+        - "Replace external MCW image URLs with DAM assets when uploaded"
   - name: "quanex-family-hero-multipromo-datasources"
     kind: "content-create"
     category: "Banners"
@@ -5693,13 +5754,19 @@ ia:
     category: "Page Content"
     status: "complete"
     createdAt: "2026-07-29T13:50:00Z"
-    updatedAt: "2026-07-29T14:05:00Z"
+    updatedAt: "2026-11-27T12:30:00Z"
     siteName: "pkm"
     notes: >
       Added Progressive KM employee-portal variant `kmpage` (lowercase export matches Sitecore
       Variant Definition item name). Uses pageShortTitle, pageHeaderTitle, pageTitle, pageSubtitle,
       pageSummary, Detail (rich text), and image. React: src/components/article-content/ArticleContent.tsx.
       Sitecore variant already existed under Headless Variants; code + tests completed 2026-07-29.
+      2026-11-27: Added MCW variant ProgramLayout (page title full width, pageSummary on the left,
+      page image on the right, Detail below). Container {75A9CB8A-60C4-4B18-AB25-73BFFB902477}
+      at /sitecore/content/lcmc/mcw/Presentation/Headless Variants/ArticleContent.
+      Default {764B446E-AEA6-466C-8618-F156634BF5D2}. ProgramLayout {3507807F-A3DA-4984-815F-FD658C1BDCF7}.
+      Compatible Renderings set to ArticleContent {B1136CF1-94BE-468C-B78D-9BE212AF5428}.
+      Export ProgramLayout matches the Variant Definition item name. Not assigned to a page.
     react:
       filePath: "src/components/article-content/ArticleContent.tsx"
       componentMapKey: "ArticleContent"
@@ -5707,6 +5774,7 @@ ia:
         - "Default"
         - "ServicePageVariant"
         - "kmpage"
+        - "ProgramLayout"
     variants:
       containerPath: "/sitecore/content/progressive/pkm/Presentation/Headless Variants/ArticleContent"
       containerItemId: "{5CAB3B17-8A72-46E7-A6E3-FBF6DA968DD7}"
@@ -5715,14 +5783,16 @@ ia:
         - { name: "ServicePageVariant", path: "/sitecore/content/progressive/pkm/Presentation/Headless Variants/ArticleContent/ServicePageVariant" }
         - { name: "kmpage", itemId: "{1733C1E8-C99E-4C9A-9B70-C7D570846381}", path: "/sitecore/content/progressive/pkm/Presentation/Headless Variants/ArticleContent/kmpage" }
     verification:
-      checkedAt: "2026-07-29T14:05:00Z"
+      checkedAt: "2026-11-27T12:30:00Z"
       passed:
         - "Sitecore Variant Definition kmpage exists"
         - "Named export kmpage in ArticleContent.tsx"
-        - "Unit tests for kmpage pass (18/18 article-content)"
+        - "MCW Headless Variants/ArticleContent container and Default + ProgramLayout definitions verified"
+        - "Named export ProgramLayout matches Variant Definition item name"
       failed: []
       pendingManual:
         - "Assign kmpage variant on Services Page ArticleContent rendering in Experience Editor"
+        - "Select ProgramLayout on the ArticleContent rendering that should use the program intro layout"
 
   - name: "pkm-usa-state-taxonomy"
     kind: "ia"

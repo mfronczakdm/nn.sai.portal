@@ -435,3 +435,132 @@ export const kmpage: React.FC<ArticleContentProps> = (props) => {
     </article>
   );
 };
+
+/**
+ * Program page intro: headline full width, then page summary on the left
+ * and the page image on the right. Detail / ArticleBody continue below.
+ */
+export const ProgramLayout: React.FC<ArticleContentProps> = (props) => {
+  const { params, page } = props;
+  const isEditing = page.mode.isEditing;
+  const {
+    pageTitle,
+    pageHeaderTitle,
+    pageSummary,
+    pageSubtitle,
+    ArticleBody,
+    Detail,
+    image: rawImage,
+  } = mergeArticleContentFields(props, isEditing);
+
+  const image = normalizeImageFieldSrc(unwrapImageField(rawImage));
+  const imageSrc = extractImageSrc(image) || extractImageSrc(rawImage);
+  const imageAlt =
+    (typeof image?.value?.alt === 'string' && image.value.alt.trim()) ||
+    pageHeaderTitle?.value ||
+    pageTitle?.value ||
+    'Program image';
+  const hasImage = Boolean(imageSrc);
+
+  const hasPageHeaderTitle = hasText(pageHeaderTitle);
+  const hasPageTitle = hasText(pageTitle);
+  const hasPageSubtitle = hasText(pageSubtitle);
+  const hasPageSummary = hasText(pageSummary);
+  const hasArticleBody = Boolean(ArticleBody?.value?.trim());
+  const hasDetail = hasRichText(Detail as { value?: string | null });
+
+  const primaryHeadline = hasPageHeaderTitle ? pageHeaderTitle : pageTitle;
+  const showPrimaryHeading = Boolean(primaryHeadline) && (hasText(primaryHeadline) || isEditing);
+
+  const hasRenderableBlock =
+    hasImage ||
+    hasPageHeaderTitle ||
+    hasPageTitle ||
+    hasPageSubtitle ||
+    hasPageSummary ||
+    hasArticleBody ||
+    hasDetail ||
+    isEditing;
+
+  if (!hasRenderableBlock) {
+    return null;
+  }
+
+  const headingId = 'article-content-program-layout-heading';
+  const bodyField = hasDetail || (isEditing && Detail) ? Detail : ArticleBody;
+  const showBody = Boolean(bodyField) && (hasDetail || hasArticleBody || isEditing);
+
+  return (
+    <section
+      data-component="ArticleContent"
+      data-variant="ProgramLayout"
+      className={cn('@container article-content w-full bg-background', params?.styles)}
+      aria-labelledby={showPrimaryHeading ? headingId : undefined}
+    >
+      <div className="mx-auto max-w-6xl px-6 py-10 md:px-10 md:py-14 lg:px-12 lg:py-16">
+        {showPrimaryHeading && primaryHeadline && (
+          <Text
+            id={headingId}
+            tag="h1"
+            field={primaryHeadline}
+            className="font-heading text-primary text-balance text-3xl font-semibold leading-[1.15] tracking-tight md:text-4xl lg:text-[2.65rem]"
+          />
+        )}
+
+        {(hasPageSubtitle || isEditing) && pageSubtitle && (
+          <Text
+            tag="p"
+            field={pageSubtitle}
+            className="text-foreground/75 font-body mt-4 max-w-3xl text-pretty text-lg leading-relaxed md:text-xl"
+          />
+        )}
+
+        <div className="mt-8 grid items-start gap-8 @md:mt-10 @md:grid-cols-2 @md:gap-10 @lg:gap-14">
+          {(hasPageSummary || isEditing) && pageSummary && (
+            <Text
+              tag="p"
+              field={pageSummary}
+              className="text-foreground/85 font-body text-pretty whitespace-pre-wrap text-base leading-[1.75] md:text-[1.05rem]"
+            />
+          )}
+
+          {(hasImage || isEditing) && (
+            <figure className="bg-muted min-h-48 w-full min-w-0 overflow-hidden">
+              {hasImage ? (
+                <Image
+                  src={imageSrc}
+                  alt={imageAlt}
+                  width={800}
+                  height={600}
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  className="h-auto w-full object-cover"
+                  unoptimized
+                />
+              ) : (
+                <div className="text-muted-foreground flex min-h-48 items-center justify-center text-sm">
+                  Add page image
+                </div>
+              )}
+            </figure>
+          )}
+        </div>
+
+        {showBody && bodyField && (
+          <div
+            className={cn(
+              'article-content__body content-sdk-rich-text text-foreground not-prose mt-10 w-full min-w-0 md:mt-14',
+              'font-body text-base leading-[1.75]',
+              '[&_h2]:font-heading [&_h2]:text-primary [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-semibold',
+              '[&_h3]:font-heading [&_h3]:text-foreground [&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:text-xl [&_h3]:font-semibold',
+              '[&_p]:mb-4 [&_p]:text-pretty',
+              '[&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6',
+              '[&_li]:mb-1.5 [&_a]:text-primary [&_a]:underline-offset-2 hover:[&_a]:underline'
+            )}
+          >
+            <RichText field={bodyField} />
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};

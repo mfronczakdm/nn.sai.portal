@@ -2,6 +2,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import {
   Default as ArticleContent,
+  ProgramLayout,
   ServicePageVariant,
   TextOnly,
   WithImage,
@@ -224,6 +225,50 @@ describe('ArticleContent kmpage', () => {
 
   it('returns null when no kmpage fields and not editing', () => {
     const { container } = render(React.createElement(kmpage, emptyProps));
+    expect(container.firstChild).toBeNull();
+  });
+});
+
+describe('ArticleContent ProgramLayout', () => {
+  it('places the page image to the right of the summary', () => {
+    const { container } = render(<ProgramLayout {...routeImageProps} />);
+
+    const summary = screen.getByText(/Global semiconductor packaging and test services/i);
+    const img = container.querySelector('img');
+    const split = container.querySelector('[class*="grid-cols-2"]');
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('About Us');
+    expect(split).toContainElement(summary);
+    expect(split).toContainElement(img);
+    expect(img).toHaveAttribute('alt', 'Amkor facility');
+    expect(img).toHaveAttribute('width', '800');
+    expect(img).toHaveAttribute('height', '600');
+    expect(img?.getAttribute('src')).toContain('photo-amkor-about');
+    expect(summary.compareDocumentPosition(img!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(container.querySelector('[data-variant="ProgramLayout"]')).toBeInTheDocument();
+  });
+
+  it('renders an external Image XML value beside the summary', () => {
+    const { container } = render(<ProgramLayout {...externalXmlImageProps} />);
+
+    const img = container.querySelector('img');
+    expect(img).toBeInTheDocument();
+    expect(img?.getAttribute('src')).toContain('Amkor-logo.jpg');
+    expect(img).toHaveAttribute('alt', 'Amkor Technology');
+  });
+
+  it('keeps the summary when the page image is missing', () => {
+    const { container } = render(<ProgramLayout {...noImageFieldProps} />);
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('About Us');
+    expect(
+      screen.getByText(/Global semiconductor packaging and test services/i)
+    ).toBeInTheDocument();
+    expect(container.querySelector('img')).not.toBeInTheDocument();
+  });
+
+  it('returns null when no program fields and not editing', () => {
+    const { container } = render(<ProgramLayout {...emptyProps} />);
     expect(container.firstChild).toBeNull();
   });
 });
