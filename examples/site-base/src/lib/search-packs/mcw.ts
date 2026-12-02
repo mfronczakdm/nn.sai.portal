@@ -1,4 +1,4 @@
-import { Baby, Building2, CalendarCheck, Ear, Phone, Stethoscope } from 'lucide-react';
+import { Baby, Building2, CalendarCheck, Ear, GraduationCap, Phone, Stethoscope } from 'lucide-react';
 
 import type { AiCitation, SearchResultItem, SearchSitePack } from './types';
 
@@ -28,6 +28,17 @@ const TOPIC_DIAGNOSIS = `${HEALTH_TOPICS}/questions-after-a-new-diagnosis`;
 const TOPIC_PREPARE = `${HEALTH_TOPICS}/preparing-for-a-visit-test-or-procedure`;
 const TOPIC_UNSURE = `${HEALTH_TOPICS}/when-you-are-worried-but-unsure`;
 const HEALTH_TOPIC_CRUMB = ['Our Services', 'Pediatrics and Child Health'];
+const EDUCATION = '/Education';
+const SCHOOLS = '/Education/Schools-and-Programs';
+const GRADUATE = `${SCHOOLS}/Graduate-School`;
+const DOCTORAL = `${GRADUATE}/Doctoral-Programs`;
+const BIOCHEMISTRY = `${DOCTORAL}/Biochemistry-PhD-Program`;
+const MASTERS = `${GRADUATE}/Masters-Programs`;
+const CERTIFICATES = `${GRADUATE}/Graduate-Certificates`;
+const DUAL_DEGREE = `${GRADUATE}/Dual-Degree-Programs`;
+const MEDICAL_SCHOOL = `${SCHOOLS}/Medical-School`;
+const PHARMACY = `${SCHOOLS}/Pharmacy-School`;
+const EDU_CRUMB = ['Education', 'Schools and Programs'];
 
 const ENT_PHYSICIAN_CITATIONS: AiCitation[] = [
   {
@@ -46,10 +57,249 @@ const ENT_PHYSICIAN_CITATIONS: AiCitation[] = [
 
 /**
  * Medical College of Wisconsin SearchResults pack.
- * Catalog links use published mcw routes (providers, community clinics,
- * Drexel Town Square, and clinical services). Isolated from Quanex and LCMC.
+ * Schools and Programs under Education lead the catalog for prospective students.
+ * Clinical routes (providers, clinics, ENT, pediatrics) stay available.
+ * Isolated from Quanex and LCMC.
  */
+const educationCatalog: SearchResultItem[] = [
+  item({
+    id: 'mcw-schools',
+    kbId: 'EDU',
+    title: 'Schools and Programs',
+    subtitle: 'Medical, graduate, pharmacy, and anesthesia',
+    description:
+      'Start here for MCW schools. Compare the Medical School, Graduate School, Pharmacy School, and Master of Science in Anesthesia, including three-year and four-year paths and dual degrees.',
+    href: SCHOOLS,
+    lob: 'education',
+    perils: ['schools'],
+    topics: ['study-types'],
+    searchBuckets: ['education', 'schools', 'flexibility'],
+    breadcrumb: EDU_CRUMB,
+    matchTerms: [
+      'schools and programs',
+      'education',
+      'prospective student',
+      'degree',
+      'program',
+      'programs',
+      'study types',
+      'flexibility',
+      'life balance',
+    ],
+    isNew: true,
+  }),
+  item({
+    id: 'mcw-graduate-school',
+    kbId: 'EDU',
+    title: 'Graduate School',
+    subtitle: 'Master’s, doctoral, and certificate programs',
+    description:
+      'More than 40 graduate programs: master’s degrees, doctoral degrees, certificates, and research training. Choose a shorter credential or a full research doctorate.',
+    href: GRADUATE,
+    lob: 'education',
+    perils: ['graduate'],
+    topics: ['study-types', 'research'],
+    searchBuckets: ['education', 'graduate', 'research', 'flexibility'],
+    breadcrumb: [...EDU_CRUMB, 'Graduate School'],
+    matchTerms: [
+      'graduate school',
+      'graduate program',
+      'graduate programs',
+      'masters',
+      'master’s',
+      'phd',
+      'doctoral',
+      'certificate',
+      'research training',
+      'flexibility',
+      'study types',
+      'life balance',
+    ],
+    isNew: true,
+  }),
+  item({
+    id: 'mcw-biochemistry',
+    kbId: 'EDU',
+    title: 'Biochemistry PhD Program',
+    subtitle: 'Doctoral research in biochemistry',
+    description:
+      'A research doctorate in structural biology, chemical biology, metabolism, and disease mechanisms, with crystallography, microscopy, and NMR. Full-time PhD students in good standing receive tuition, a stipend, and health insurance.',
+    href: BIOCHEMISTRY,
+    lob: 'education',
+    perils: ['biochemistry', 'research'],
+    topics: ['biochemistry', 'research'],
+    searchBuckets: ['education', 'graduate', 'biochemistry', 'research'],
+    breadcrumb: [...EDU_CRUMB, 'Graduate School', 'Doctoral Programs', 'Biochemistry PhD'],
+    matchTerms: [
+      'biochemistry',
+      'biochem',
+      'biochemistry phd',
+      'phd',
+      'doctoral',
+      'research',
+      'dissertation',
+      'lab',
+      'laboratory',
+      'ability to do research',
+      'structural biology',
+      'nmr',
+    ],
+    isNew: true,
+  }),
+  item({
+    id: 'mcw-doctoral',
+    kbId: 'EDU',
+    title: 'Doctoral Programs',
+    subtitle: 'PhD training with graduate faculty',
+    description:
+      'Doctoral study in the School of Graduate Studies. Students train with graduate faculty on a research degree. Average time to a doctoral degree is 5.3 years.',
+    href: DOCTORAL,
+    lob: 'education',
+    perils: ['doctoral', 'research'],
+    topics: ['research'],
+    searchBuckets: ['education', 'graduate', 'research'],
+    breadcrumb: [...EDU_CRUMB, 'Graduate School', 'Doctoral Programs'],
+    matchTerms: ['doctoral', 'doctorate', 'phd', 'phd program', 'research', 'dissertation', 'graduate faculty'],
+    isNew: true,
+  }),
+  item({
+    id: 'mcw-masters',
+    kbId: 'EDU',
+    title: 'Master’s Programs',
+    subtitle: 'A shorter graduate degree',
+    description:
+      'Master’s programs in bioethics, biostatistics, public health, precision medicine, and related health sciences. Average time to a master’s degree is 2.6 years.',
+    href: MASTERS,
+    lob: 'education',
+    perils: ['masters'],
+    topics: ['study-types'],
+    searchBuckets: ['education', 'graduate', 'flexibility'],
+    breadcrumb: [...EDU_CRUMB, 'Graduate School', 'Master’s Programs'],
+    matchTerms: [
+      'masters',
+      'master’s',
+      'masters program',
+      'graduate program',
+      'flexibility',
+      'study types',
+      'life balance',
+      'public health',
+      'bioethics',
+    ],
+    isNew: true,
+  }),
+  item({
+    id: 'mcw-certificates',
+    kbId: 'EDU',
+    title: 'Graduate Certificates',
+    subtitle: 'A focused credential',
+    description:
+      'Graduate certificates sit alongside master’s and doctoral degrees for students who want a shorter, more focused course of study.',
+    href: CERTIFICATES,
+    lob: 'education',
+    perils: ['certificate'],
+    topics: ['study-types'],
+    searchBuckets: ['education', 'graduate', 'flexibility'],
+    breadcrumb: [...EDU_CRUMB, 'Graduate School', 'Graduate Certificates'],
+    matchTerms: [
+      'certificate',
+      'certificates',
+      'graduate certificate',
+      'flexibility',
+      'flexible',
+      'study types',
+      'life balance',
+      'shorter program',
+    ],
+    isNew: true,
+  }),
+  item({
+    id: 'mcw-dual-degree',
+    kbId: 'EDU',
+    title: 'Dual Degree Programs',
+    subtitle: 'MD/PhD, MD/MS, and MD/MPH',
+    description:
+      'Combine degrees: the Milwaukee MD/PhD Medical Scientist Training Program, MD/MS, and MD/MPH, plus pharmacy early assurance.',
+    href: DUAL_DEGREE,
+    lob: 'education',
+    perils: ['dual-degree', 'research'],
+    topics: ['research', 'study-types'],
+    searchBuckets: ['education', 'graduate', 'research', 'flexibility'],
+    breadcrumb: [...EDU_CRUMB, 'Graduate School', 'Dual Degree Programs'],
+    matchTerms: ['dual degree', 'md/phd', 'md phd', 'medical scientist', 'research', 'flexibility', 'study types'],
+    isNew: true,
+  }),
+  item({
+    id: 'mcw-medical-school',
+    kbId: 'EDU',
+    title: 'Medical School',
+    subtitle: 'Three-year or four-year MD',
+    description:
+      'The MD is offered as a three-year or four-year curriculum on the Milwaukee, Green Bay, and Central Wisconsin campuses. Milwaukee also offers dual degrees.',
+    href: MEDICAL_SCHOOL,
+    lob: 'education',
+    perils: ['medical'],
+    topics: ['study-types'],
+    searchBuckets: ['education', 'schools', 'flexibility'],
+    breadcrumb: [...EDU_CRUMB, 'Medical School'],
+    matchTerms: [
+      'medical school',
+      'md program',
+      'three-year',
+      'three year',
+      'four-year',
+      'four year',
+      'flexibility',
+      'study types',
+      'campuses',
+    ],
+    isNew: true,
+  }),
+  item({
+    id: 'mcw-pharmacy',
+    kbId: 'EDU',
+    title: 'Pharmacy School',
+    subtitle: 'Accelerated three-year PharmD',
+    description:
+      'An accelerated three-year Doctor of Pharmacy with early clinical rotations. Students choose a concentration, including research.',
+    href: PHARMACY,
+    lob: 'education',
+    perils: ['pharmacy'],
+    topics: ['study-types', 'research'],
+    searchBuckets: ['education', 'schools', 'flexibility', 'research'],
+    breadcrumb: [...EDU_CRUMB, 'Pharmacy School'],
+    matchTerms: [
+      'pharmacy',
+      'pharmd',
+      'three-year',
+      'accelerated',
+      'flexibility',
+      'study types',
+      'research concentration',
+      'research',
+    ],
+    isNew: true,
+  }),
+  item({
+    id: 'mcw-education',
+    kbId: 'EDU',
+    title: 'Education',
+    subtitle: 'Schools, programs, and student services',
+    description:
+      'The Education section covers schools and programs, admissions, academic and student services, residency, and fellowships.',
+    href: EDUCATION,
+    lob: 'education',
+    perils: ['schools'],
+    topics: ['study-types'],
+    searchBuckets: ['education', 'schools'],
+    breadcrumb: ['Education'],
+    matchTerms: ['education', 'schools and programs', 'prospective student', 'admissions', 'student'],
+    isNew: true,
+  }),
+];
+
 const catalog: SearchResultItem[] = [
+  ...educationCatalog,
   item({
     id: 'mcw-moreau',
     kbId: 'MD',
@@ -657,6 +907,7 @@ export const mcwSearchPack: SearchSitePack = {
   catalog,
   facetLabels: {
     lob: {
+      education: 'Schools and programs',
       providers: 'Providers',
       locations: 'Locations',
       ent: 'ENT care',
@@ -666,6 +917,16 @@ export const mcwSearchPack: SearchSitePack = {
       appointments: 'Appointments',
     },
     peril: {
+      schools: 'Schools',
+      graduate: 'Graduate School',
+      biochemistry: 'Biochemistry',
+      doctoral: 'Doctoral',
+      masters: 'Master’s',
+      certificate: 'Certificate',
+      'dual-degree': 'Dual degree',
+      medical: 'Medical School',
+      pharmacy: 'Pharmacy',
+      research: 'Research',
       ent: 'ENT',
       pediatrics: 'Pediatrics',
       urgent: 'Urgent care',
@@ -683,6 +944,9 @@ export const mcwSearchPack: SearchSitePack = {
       shorewood: 'Shorewood',
     },
     topic: {
+      'study-types': 'Study types',
+      biochemistry: 'Biochemistry',
+      research: 'Research',
       sinus: 'Sinus',
       hearing: 'Hearing',
       throat: 'Throat',
@@ -705,6 +969,12 @@ export const mcwSearchPack: SearchSitePack = {
     },
   },
   bucketSynonyms: {
+    education: ['education', 'school', 'schools', 'program', 'programs', 'degree', 'student', 'prospective'],
+    schools: ['schools and programs', 'medical school', 'pharmacy school'],
+    graduate: ['graduate', 'graduate school', 'masters', 'master’s', 'phd', 'doctoral', 'certificate'],
+    biochemistry: ['biochemistry', 'biochem'],
+    research: ['research', 'dissertation', 'laboratory'],
+    flexibility: ['life balance', 'flexibility', 'flexible', 'study type', 'study types', 'accelerated'],
     ent: [
       'ent',
       'ear',
@@ -738,6 +1008,9 @@ export const mcwSearchPack: SearchSitePack = {
     cardiology: ['heart', 'cardiac', 'cardiology'],
   },
   popularSearches: [
+    'Biochemistry PhD',
+    'Graduate programs with flexibility',
+    'Programs where I can do research',
     'My child is fighting a fever',
     'Should we go to urgent care or the ER',
     'My child keeps getting ear infections',
@@ -746,6 +1019,141 @@ export const mcwSearchPack: SearchSitePack = {
     'Help me find an ENT',
   ],
   insightRules: [
+    {
+      id: 'biochemistry-phd',
+      matchAny: [['biochemistry', 'phd'], ['biochemistry'], ['biochem']],
+      insight: {
+        id: 'ai-mcw-biochemistry',
+        headline: 'Biochemistry PhD',
+        answer:
+          'The Biochemistry PhD is a research doctorate in structural biology, chemical biology, metabolism, and disease mechanisms. Students apply through the Interdisciplinary Program in Biomedical Sciences, the Neuroscience Doctoral Program, or the MD/PhD. Full-time PhD students in good standing receive tuition, a stipend, and health insurance.',
+        bullets: [
+          'Biochemistry PhD Program — doctoral research with graduate faculty.',
+          'Doctoral Programs — the broader PhD listing in the Graduate School.',
+          'Apply through IDP, NDP, or the MD/PhD.',
+        ],
+        learnMoreHref: BIOCHEMISTRY,
+        learnMoreLabel: 'Open the Biochemistry PhD',
+        citations: [
+          {
+            title: 'Biochemistry PhD Program',
+            href: BIOCHEMISTRY,
+            kbId: 'EDU',
+            excerpt: 'Research training, admissions, curriculum, and student support.',
+          },
+          {
+            title: 'Doctoral Programs',
+            href: DOCTORAL,
+            kbId: 'EDU',
+            excerpt: 'PhD training with Graduate School faculty.',
+          },
+          {
+            title: 'Graduate School',
+            href: GRADUATE,
+            kbId: 'EDU',
+            excerpt: 'Master’s, doctoral, certificate, and research programs.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'study-flexibility',
+      matchAny: [
+        ['life', 'balance'],
+        ['flexibility'],
+        ['flexible'],
+        ['study', 'types'],
+        ['study', 'type'],
+      ],
+      insight: {
+        id: 'ai-mcw-flexibility',
+        headline: 'Ways to shape the program',
+        answer:
+          'Study length and type vary by school. The Graduate School offers master’s degrees, doctoral degrees, and certificates. The Medical School offers a three-year or four-year MD. The Pharmacy School is an accelerated three-year PharmD. Full-time Biochemistry PhD students receive tuition, a stipend, and health insurance.',
+        bullets: [
+          'Graduate certificates and master’s programs are shorter than a PhD.',
+          'Medical School: three-year or four-year MD, plus dual degrees in Milwaukee.',
+          'Pharmacy School: accelerated three-year PharmD with a chosen concentration.',
+        ],
+        learnMoreHref: SCHOOLS,
+        learnMoreLabel: 'Compare schools and programs',
+        citations: [
+          {
+            title: 'Schools and Programs',
+            href: SCHOOLS,
+            kbId: 'EDU',
+            excerpt: 'Medical, graduate, pharmacy, and anesthesia programs.',
+          },
+          {
+            title: 'Graduate School',
+            href: GRADUATE,
+            kbId: 'EDU',
+            excerpt: 'Master’s, doctoral, and certificate options.',
+          },
+          {
+            title: 'Graduate Certificates',
+            href: CERTIFICATES,
+            kbId: 'EDU',
+            excerpt: 'A shorter credential beside the degree programs.',
+          },
+          {
+            title: 'Master’s Programs',
+            href: MASTERS,
+            kbId: 'EDU',
+            excerpt: 'Public health, bioethics, biostatistics, and related fields.',
+          },
+          {
+            title: 'Medical School',
+            href: MEDICAL_SCHOOL,
+            kbId: 'EDU',
+            excerpt: 'Three-year or four-year MD on three campuses.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'graduate-research',
+      matchAny: [['research'], ['dissertation'], ['laboratory']],
+      insight: {
+        id: 'ai-mcw-research',
+        headline: 'Research training starts in the Graduate School',
+        answer:
+          'The Graduate School is built around research training. The Biochemistry PhD is the doctoral program for students who want to do research in structural biology, metabolism, and disease mechanisms. The MD/PhD is the dual-degree research path, and the Pharmacy School includes a research concentration.',
+        bullets: [
+          'Biochemistry PhD — a research doctorate with faculty labs.',
+          'Doctoral Programs — PhD training with graduate faculty.',
+          'Dual Degree Programs — MD/PhD Medical Scientist Training Program.',
+        ],
+        learnMoreHref: BIOCHEMISTRY,
+        learnMoreLabel: 'See the Biochemistry PhD',
+        citations: [
+          {
+            title: 'Biochemistry PhD Program',
+            href: BIOCHEMISTRY,
+            kbId: 'EDU',
+            excerpt: 'Faculty research areas, facilities, and the doctoral curriculum.',
+          },
+          {
+            title: 'Graduate School',
+            href: GRADUATE,
+            kbId: 'EDU',
+            excerpt: 'Research training across more than 40 programs.',
+          },
+          {
+            title: 'Doctoral Programs',
+            href: DOCTORAL,
+            kbId: 'EDU',
+            excerpt: 'PhD study with graduate faculty.',
+          },
+          {
+            title: 'Dual Degree Programs',
+            href: DUAL_DEGREE,
+            kbId: 'EDU',
+            excerpt: 'MD/PhD and other combined degrees.',
+          },
+        ],
+      },
+    },
     {
       id: 'child-sore-throat',
       matchAny: [
@@ -1215,12 +1623,12 @@ export const mcwSearchPack: SearchSitePack = {
   ],
   copy: {
     kicker: 'MCW search',
-    headingEmpty: 'Find a provider, clinic, or service',
+    headingEmpty: 'Find a school, program, or clinic',
     intro:
-      'Search the way a parent asks: a child with a fever, where to go tonight, or what happens after a specialist referral.',
-    placeholder: 'Try “my child is fighting a fever” or “find an ENT”…',
-    emptyHint: 'Try “My child is fighting a fever” or “Help me find an ENT.”',
-    resultsHint: ' — try a symptom, a health topic, or a clinic name',
+      'Search the way a prospective student asks: a Biochemistry PhD, a program with flexibility, or a place to do research. Clinical questions still open providers, pediatrics, and clinics.',
+    placeholder: 'Try “Biochemistry PhD” or “graduate programs with flexibility”…',
+    emptyHint: 'Try “Biochemistry PhD” or “programs where I can do research.”',
+    resultsHint: ' — try a program, a school, or a health topic',
     aiHeading: 'Care guidance',
     citationsHeading: 'Recommended pages',
     facetLob: 'Content type',
@@ -1228,20 +1636,21 @@ export const mcwSearchPack: SearchSitePack = {
     facetTopic: 'Topic',
     tips: [
       {
-        title: 'Find a specialist',
-        body: 'Search “ENT” to open Gabrielle Moreau, MD and Dominic Lirette, MD.',
+        title: 'Compare programs',
+        body: 'Search “graduate programs with flexibility” to open Schools and Programs, certificates, and master’s degrees.',
+      },
+      {
+        title: 'Find a PhD',
+        body: 'Search “Biochemistry PhD” to open the doctoral program and its research areas.',
       },
       {
         title: 'A child is sick',
         body: 'Search “my child is fighting a fever” or “ear infections” to open a Pediatrics and Child Health topic.',
       },
-      {
-        title: 'Pick a clinic',
-        body: 'Search a city or “Drexel Town Square” to open a published location.',
-      },
     ],
   },
   ctaByLob: {
+    education: 'View program',
     providers: 'View provider',
     locations: 'View location',
     ent: 'Explore ENT care',
@@ -1252,6 +1661,7 @@ export const mcwSearchPack: SearchSitePack = {
   },
   defaultCta: 'Open page',
   iconByLob: {
+    education: GraduationCap,
     providers: Stethoscope,
     locations: Building2,
     ent: Ear,
@@ -1260,6 +1670,6 @@ export const mcwSearchPack: SearchSitePack = {
     services: Stethoscope,
     appointments: CalendarCheck,
   },
-  featuredLob: 'ent',
+  featuredLob: 'education',
   enableDemoPersona: false,
 };

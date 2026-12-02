@@ -4089,7 +4089,7 @@ ia:
     category: "Pages"
     status: "complete"
     createdAt: "2026-11-25T15:10:00Z"
-    updatedAt: "2026-11-27T11:50:00Z"
+    updatedAt: "2026-12-02T15:00:00Z"
     siteCollection: "lcmc"
     siteNames: ["mcw"]
     contentRoot: "/sitecore/content/lcmc/mcw/Home/Education"
@@ -4118,6 +4118,14 @@ ia:
       page content filled from the live MCW biochemistry PhD page. Local hero
       {BD003194-8A85-4207-9DC3-173F1324050B} replaced the inherited ENT datasource
       on this page only.
+      2026-12-02: Graduate Study That Fits {C6A7D988-8183-4ECC-A23F-B6CB1B48147C}
+      under Graduate School Admissions. Services Page template. Draft.
+      MultiPromo {953AC6DD-C474-4AF5-B6B2-9773B9313BA8} at
+      /sitecore/content/lcmc/mcw/Data/MultiPromos/Graduate Study That Fits
+      with SimplePromo children Graduate Certificates {EF5120E4-35B4-44A4-8248-7A4072266493},
+      Masters Programs {FCB4895D-BF40-4C4C-B501-EBE9B0B47D83}, and
+      Talk With Admissions {F1C4B448-A177-4BF1-9D6F-D732D690C43A}.
+      Page layout is HeroST, ArticleContent, then that MultiPromo.
     root:
       name: "Education"
       itemId: "{52D61C95-294B-4DE9-9077-673612A34F8E}"

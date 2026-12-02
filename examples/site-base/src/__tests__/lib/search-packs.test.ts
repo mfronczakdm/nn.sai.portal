@@ -312,6 +312,34 @@ describe('MCW catalog', () => {
     expect(selectAiSearchInsight(query, pack.insightRules)?.id).toBe(insightId);
     expect(selectAiSearchInsight(query, pack.insightRules)?.learnMoreHref).toBe(hits[0]?.href);
   });
+
+  it.each([
+    ['Biochemistry PhD', 'mcw-biochemistry', 'ai-mcw-biochemistry', '/Education/Schools-and-Programs/Graduate-School/Doctoral-Programs/Biochemistry-PhD-Program'],
+    [
+      'graduate programs with a life balance or flexibility of study types',
+      'mcw-graduate-school',
+      'ai-mcw-flexibility',
+      '/Education/Schools-and-Programs',
+    ],
+    [
+      'ability to do research',
+      'mcw-biochemistry',
+      'ai-mcw-research',
+      '/Education/Schools-and-Programs/Graduate-School/Doctoral-Programs/Biochemistry-PhD-Program',
+    ],
+  ])('ranks an Education program first for “%s”', (query, itemId, insightId, learnMoreHref) => {
+    const hits = pack.catalog
+      .filter((entry) => itemMatchesQuery(entry, query, pack.bucketSynonyms))
+      .sort(
+        (a, b) =>
+          relevanceScore(b, query, null, pack.bucketSynonyms, pack.featuredLob) -
+          relevanceScore(a, query, null, pack.bucketSynonyms, pack.featuredLob)
+      );
+    expect(hits[0]?.id).toBe(itemId);
+    expect(hits[0]?.href.startsWith('/Education')).toBe(true);
+    expect(selectAiSearchInsight(query, pack.insightRules)?.id).toBe(insightId);
+    expect(selectAiSearchInsight(query, pack.insightRules)?.learnMoreHref).toBe(learnMoreHref);
+  });
 });
 
 describe('Pillsbury catalog isolation', () => {
