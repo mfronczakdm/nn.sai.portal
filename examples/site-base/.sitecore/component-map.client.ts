@@ -20,6 +20,7 @@ import * as BlogListing from 'src/components/uiim/insights/BlogListing';
 import * as HeroQuickLinks from 'src/components/uiim/global-elements/HeroQuickLinks';
 import * as EventListing from 'src/components/uiim/events/EventListing';
 import * as EventDetail from 'src/components/uiim/events/EventDetail';
+import * as ProgramDetail from 'src/components/uiim/education/ProgramDetail';
 import * as HeroCarousel from 'src/components/uiim/banners/HeroCarousel';
 import * as LcmcAppointmentScheduler from 'src/components/uiim/appointments/LcmcAppointmentScheduler';
 import * as themeproviderdev from 'src/components/theme-provider/theme-provider.dev';
@@ -165,6 +166,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['HeroQuickLinks', { ...HeroQuickLinks }],
   ['EventListing', { ...EventListing }],
   ['EventDetail', { ...EventDetail }],
+  ['ProgramDetail', { ...ProgramDetail }],
   ['HeroCarousel', { ...HeroCarousel }],
   ['LcmcAppointmentScheduler', { ...LcmcAppointmentScheduler }],
   ['theme-provider', { ...themeproviderdev }],

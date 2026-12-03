@@ -1,5 +1,5 @@
 ﻿generatedAt: "2026-03-20T09:00:00Z"
-lastUpdatedAt: "2026-11-20T13:20:00Z"
+lastUpdatedAt: "2026-12-03T16:00:00Z"
 lastUpdatedBy: "cursor-agent"
 
 project:
@@ -3310,6 +3310,152 @@ pageTemplates:
         - "Publish ServiceListing rendering, templates, Data/Service Listings, Headless Variants, and Our Services so Edge returns the cards"
         - "Redeploy the rendering host so Pages loads ServiceListing.tsx"
 
+  - name: "courses"
+    kind: "datasource"
+    category: "Education"
+    status: "complete"
+    createdAt: "2026-12-03T15:30:00Z"
+    updatedAt: "2026-12-03T15:30:00Z"
+    notes: "Datasource template and Biochemistry PhD course items only. No rendering was requested. Copy is from the published MCW Biochemistry PhD curriculum. Reading and Research and Doctoral Dissertation have no description on that page, so those fields are empty."
+    templates:
+      datasource:
+        name: "courses"
+        path: "/sitecore/templates/Project/lcmc/courses"
+        itemId: "{9E88DFDC-0672-4585-816B-5BFD1DD57F98}"
+        sectionName: "Content"
+        sectionId: "{303737D4-F984-4B66-BBC1-BA12B036FBCF}"
+        fields:
+          - { name: "course code", type: "Single-Line Text", itemId: "{EC3606C7-C1AD-4D22-938E-FB2F76FEAAC7}" }
+          - { name: "course name", type: "Single-Line Text", itemId: "{4D1B4248-9E09-4B45-8DB3-8815152D2A58}" }
+          - { name: "course description", type: "Rich Text", itemId: "{7A2EFA26-549B-4434-BBE8-299AD83D3F1D}" }
+          - { name: "credits", type: "Single-Line Text", itemId: "{A7DAD2B1-4357-4257-B9C3-8A0CD5C2F04F}" }
+          - { name: "prerequisites", type: "Single-Line Text", itemId: "{028F6148-7CE6-4F76-860D-377FCE2B6E40}" }
+          - { name: "program", type: "Single-Line Text", itemId: "{71D95B23-C405-4F0A-99F6-C0EF67EB3F91}" }
+          - { name: "program page", type: "General Link", itemId: "{C86BD164-74C8-4D0F-AD8A-29A04A54D882}" }
+        baseTemplatesSet: true
+        standardValues:
+          itemId: "{70599922-E363-4EF3-98B5-676BACF62ED6}"
+          linked: true
+          defaults:
+            course name: "$name"
+      folder:
+        name: "Courses Folder"
+        path: "/sitecore/templates/Project/lcmc/Folders/Courses Folder"
+        itemId: "{2731F2D0-4F6A-4BD4-B524-8B6F0C459A3C}"
+        standardValues:
+          itemId: "{6D668846-DAC5-4A66-B447-B2D0BFD28F3E}"
+          linked: true
+          masters: ["courses"]
+    datasourceFolder:
+      name: "Courses"
+      path: "/sitecore/content/lcmc/mcw/Data/Courses"
+      itemId: "{26AD3112-F777-47A0-B211-B4863EEE1C75}"
+      insertOptionsSet: true
+      items:
+        - { name: "02203 Molecules to Cells", itemId: "{DFF00E90-3C68-484F-8CEB-B56DB8BEA360}", code: "02203", credits: "5" }
+        - { name: "02207 Enzyme Kinetics and Receptor Binding", itemId: "{881BBFB5-E891-4058-899F-9C52B208D078}", code: "02207", credits: "1" }
+        - { name: "022-16268 Protein Chemistry-Principles", itemId: "{A05AF08D-52B1-4345-ADDF-71D344C2EAEA}", code: "022-16268", credits: "1" }
+        - { name: "022-16267 Protein Chemistry-Applications", itemId: "{9D80C8A8-CAA1-4B90-A282-F5F4D3303F22}", code: "022-16267", credits: "1" }
+        - { name: "02-16274 Metabolism", itemId: "{FE4C2C9B-0E8F-4D2C-AA4D-201113171992}", code: "02-16274", credits: "1" }
+        - { name: "02226 Biophysical Techniques in Biochemistry", itemId: "{8B956B14-83A8-42FA-BD9E-72958AC7C06F}", code: "02226", credits: "3" }
+        - { name: "02230 Biomolecular NMR Structure and Molecular Recognition", itemId: "{4A967947-F7FF-4AA7-82C4-AE38B825C403}", code: "02230", credits: "1" }
+        - { name: "02235 Biomolecular NMR Protein Dynamics and Binding", itemId: "{1A9B5B25-22B8-4B7F-825C-15CF3DF16A3E}", code: "02235", credits: "1" }
+        - { name: "02240 Contemporary X-ray Crystallography", itemId: "{14D17682-8CD6-4A9D-8D2F-BE0E85E5EFAB}", code: "02240", credits: "1" }
+        - { name: "02248 Structural Basis - Macromolecules", itemId: "{BEEC1BDD-066D-4EA4-BE02-795BA9621D08}", code: "02248", credits: "1" }
+        - { name: "02776 Special Topics in Biochemistry", itemId: "{BC1508A0-17BA-4989-B6EC-F2E11367D29C}", code: "02776", credits: "1" }
+        - { name: "02295 Reading and Research", itemId: "{F49C0E4A-43C8-4C50-872E-4EDD2CE08B2A}", code: "02295", credits: "1-9" }
+        - { name: "02301 Seminar", itemId: "{BF5728CE-625B-42C7-9A42-E59A85FE9506}", code: "02301", credits: "1" }
+        - { name: "02399 Doctoral Dissertation", itemId: "{C62484CE-3CAB-4DB1-945D-236E4F2F78C9}", code: "02399", credits: "9" }
+    verification:
+      checkedAt: "2026-12-03T15:30:00Z"
+      passed:
+        - "Template exists at /sitecore/templates/Project/lcmc/courses"
+        - "Base templates are Standard Template and Grid Parameters"
+        - "Content section and seven fields read back with the requested types"
+        - "Standard values item is based on the courses template and defaults course name to $name"
+        - "Data folder /sitecore/content/lcmc/mcw/Data/Courses contains 14 courses items"
+        - "Sample course 02203 stores code, name, credits, program, program page, and the published description"
+      failed: []
+      pendingManual:
+        - "__Standard values on both templates is silent-write"
+        - "__Masters on the folder standard values and the Data/Courses folder is silent-write"
+
+  - name: "ProgramDetail"
+    kind: "context-only"
+    category: "Education"
+    status: "complete"
+    createdAt: "2026-12-03T16:00:00Z"
+    updatedAt: "2026-12-03T16:00:00Z"
+    notes: "Program is a page template inheriting Services Page. ProgramDetail reads route fields and renders the seven program sections in a sidebar plus content column. Page Biochemistry Doctoral Program is a new item and does not replace Biochemistry PhD Program. Current Students has no published body on the source page, so that field is empty. A few later curriculum descriptions are shortened from the catalog paragraphs."
+    react:
+      filePath: "src/components/uiim/education/ProgramDetail.tsx"
+      componentMapKey: "ProgramDetail"
+      variants:
+        - "Default"
+    templates:
+      page:
+        name: "Program"
+        path: "/sitecore/templates/Project/lcmc/Program"
+        itemId: "{1297B8E7-4F7E-4809-B09C-18AE935F224E}"
+        baseTemplate: "{D77937AC-BAE4-4EB0-8D7E-69EC09D5BBFC}"
+        standardValues:
+          itemId: "{80A1DC57-DDCE-4C36-A650-02348D1EB40D}"
+          linked: true
+        sections:
+          - { name: "About the Program", itemId: "{45FD7008-9D9C-4478-8F76-8C8CB9611598}", field: "aboutBody", fieldId: "{04CD5286-A2EF-4B0E-BC8F-AF1DC3D8D264}", type: "Rich Text" }
+          - { name: "Current Students", itemId: "{869AE1AE-47C4-4A50-B796-226F0036D07B}", field: "currentStudentsBody", fieldId: "{92105B76-4A03-4BE5-8315-FE7E1C80C371}", type: "Rich Text" }
+          - { name: "Curriculum", itemId: "{67F7269E-B7C8-40BF-9838-BB063D034B7A}", field: "curriculumBody", fieldId: "{4F62DDD2-8268-4B12-9F70-0BE8A7FA13C6}", type: "Rich Text" }
+          - { name: "Admissions", itemId: "{083E8DBF-007A-48F6-876D-CAEB38F44477}", field: "admissionsBody", fieldId: "{FA282140-0EE0-4402-870A-A3C5E7FB3573}", type: "Rich Text" }
+          - { name: "Tuition and Fees", itemId: "{27C8834D-1DE9-41D4-99C5-B9C63345FD57}", field: "tuitionBody", fieldId: "{43FB6081-C286-4176-AA8F-8D9350825C2A}", type: "Rich Text" }
+          - { name: "Faculty", itemId: "{7423B5A0-F6D2-4452-9A1A-67707A2FD38E}", field: "facultyBody", fieldId: "{CCE0FF63-B89F-4720-B1F9-68B4C9410574}", type: "Rich Text" }
+          - { name: "Documents", itemId: "{194DE194-8868-4FDE-B1B5-4A126A278C46}", field: "documentsBody", fieldId: "{B209315F-6C8A-4C0A-981F-93E940401BBA}", type: "Rich Text" }
+      renderingParams:
+        name: "ProgramDetail"
+        path: "/sitecore/templates/Project/lcmc/Rendering Parameters/Education/ProgramDetail"
+        itemId: "{1DBD66CC-87F1-447F-BE83-9634E5A86F08}"
+        baseTemplatesSet: true
+        standardValues:
+          itemId: "{9BD35622-20DC-4502-9120-1F7756C90D52}"
+          linked: true
+    rendering:
+      name: "ProgramDetail"
+      path: "/sitecore/layout/Renderings/Project/lcmc/Education/ProgramDetail"
+      itemId: "{FAD36FF6-0EC4-49CE-BF99-FF32904397B5}"
+      componentName: "ProgramDetail"
+      parametersTemplateId: "{1DBD66CC-87F1-447F-BE83-9634E5A86F08}"
+      datasourceTemplate: ""
+      datasourceLocation: ""
+      componentQuery: ""
+      enableDatasourceQuery: "0"
+      registeredInAvailableRenderings: true
+    variants:
+      containerPath: "/sitecore/content/lcmc/mcw/Presentation/Headless Variants/ProgramDetail"
+      containerId: "{38E25781-22E2-4519-8398-5880392E206F}"
+      definitions:
+        - { name: "Default", itemId: "{6395F1A2-3BD5-448B-BC34-4E7AFD664636}" }
+    pagePlacement:
+      pagePath: "/sitecore/content/lcmc/mcw/Home/Education/Schools and Programs/Graduate School/Doctoral Programs/Biochemistry Doctoral Program"
+      pageId: "{155F218F-5DD4-4088-90EA-EA4FD9623A8A}"
+      route: "/Education/Schools-and-Programs/Graduate-School/Doctoral-Programs/Biochemistry-Doctoral-Program"
+      placeholder: "headless-main"
+      instanceId: "ba274551-8f7f-4ad1-844d-b67d6c5ec5ba"
+      fieldNames: "{6395F1A2-3BD5-448B-BC34-4E7AFD664636}"
+    verification:
+      checkedAt: "2026-12-03T16:00:00Z"
+      passed:
+        - "Program template inherits Services Page and has the seven screenshot sections"
+        - "Each section field is Rich Text"
+        - "Rendering componentName is ProgramDetail, Parameters Template is the GUID, datasource fields are empty"
+        - "Default variant FieldNames is set on the page instance"
+        - "ProgramDetail appended to MCW Available Renderings and the value read back"
+        - "Component map registers ProgramDetail"
+        - "Jest ProgramDetail test passed"
+      failed: []
+      pendingManual:
+        - "__Standard values linking is silent-write"
+        - "Publish the Program template, rendering, variant, and Biochemistry Doctoral Program page"
+        - "Current Students body is empty because the published page did not include student content"
+
 lookups:
   - path: "/sitecore/content/progressive/pkm/Data"
     itemId: "{D37965BE-ED74-4694-9040-57AD038A3B70}"
@@ -3500,6 +3646,18 @@ lookups:
   - path: "/sitecore/templates/Project/lcmc"
     itemId: "{518471D1-E80C-4860-8B40-F6EE2E3BD17A}"
     lastReadAt: "2026-08-25T01:20:00Z"
+  - path: "/sitecore/templates/Project/lcmc/courses"
+    itemId: "{9E88DFDC-0672-4585-816B-5BFD1DD57F98}"
+    lastReadAt: "2026-12-03T15:30:00Z"
+  - path: "/sitecore/templates/Project/lcmc/Folders/Courses Folder"
+    itemId: "{2731F2D0-4F6A-4BD4-B524-8B6F0C459A3C}"
+    lastReadAt: "2026-12-03T15:30:00Z"
+  - path: "/sitecore/content/lcmc/mcw/Data"
+    itemId: "{38B1C102-E892-4ACA-9A47-3037638160B5}"
+    lastReadAt: "2026-12-03T15:30:00Z"
+  - path: "/sitecore/content/lcmc/mcw/Data/Courses"
+    itemId: "{26AD3112-F777-47A0-B211-B4863EEE1C75}"
+    lastReadAt: "2026-12-03T15:30:00Z"
   - path: "/sitecore/templates/Project/lcmc/Services Page"
     itemId: "{D77937AC-BAE4-4EB0-8D7E-69EC09D5BBFC}"
     lastReadAt: "2026-08-25T01:30:00Z"

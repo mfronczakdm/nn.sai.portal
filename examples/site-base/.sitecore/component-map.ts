@@ -39,6 +39,7 @@ import * as HeroQuickLinks from 'src/components/uiim/global-elements/HeroQuickLi
 import * as ButtonRow from 'src/components/uiim/global-elements/ButtonRow';
 import * as EventListing from 'src/components/uiim/events/EventListing';
 import * as EventDetail from 'src/components/uiim/events/EventDetail';
+import * as ProgramDetail from 'src/components/uiim/education/ProgramDetail';
 import * as MediaCanvas from 'src/components/uiim/banners/MediaCanvas';
 import * as HeroCarousel from 'src/components/uiim/banners/HeroCarousel';
 import * as LcmcAppointmentScheduler from 'src/components/uiim/appointments/LcmcAppointmentScheduler';
@@ -366,6 +367,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ButtonRow', { ...ButtonRow }],
   ['EventListing', { ...EventListing, componentType: 'client' }],
   ['EventDetail', { ...EventDetail, componentType: 'client' }],
+  ['ProgramDetail', { ...ProgramDetail, componentType: 'client' }],
   ['MediaCanvas', { ...MediaCanvas }],
   ['HeroCarousel', { ...HeroCarousel, componentType: 'client' }],
   ['LcmcAppointmentScheduler', { ...LcmcAppointmentScheduler, componentType: 'client' }],
